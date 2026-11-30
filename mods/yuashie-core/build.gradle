@@ -40,3 +40,17 @@ java {
 tasks.named('jar') {
     from(rootProject.file('LICENSE')) { rename { 'LICENSE_yuashie-core' } }
 }
+
+sourceSets {
+    configTest {
+        compileClasspath = sourceSets.main.output
+        runtimeClasspath = output + compileClasspath
+    }
+}
+tasks.register('configTest', JavaExec) {
+    dependsOn tasks.named('configTestClasses')
+    classpath = sourceSets.configTest.runtimeClasspath
+    mainClass = 'cn.yuashie.core.config.CoreConfigTest'
+    enableAssertions = true
+}
+tasks.named('check') { dependsOn tasks.named('configTest') }
